@@ -15,7 +15,7 @@ USER_INFO=$($PSQL "SELECT username, games_played, best_game FROM users WHERE use
 
 if [[ -z $USER_INFO ]]
 then
-  # New user
+  # New user into the system
   echo "Welcome, $USERNAME! It looks like this is your first time here."
   # Insert new user into database
   INSERT_USER_RESULT=$($PSQL "INSERT INTO users(username) VALUES('$USERNAME')")
